@@ -165,3 +165,29 @@
 	flex: 0 0 auto;
 	width: auto;
 }
+
+/* Icon in Configure view: the chosen icon beside the text field */
+.view-tabs-for-bases-config-section .input-row.mod-icon .input-row-content {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.view-tabs-for-bases-config-section .input-row.mod-icon input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.view-tabs-for-bases-config-section .input-row.mod-icon input.is-invalid {
+	border-color: var(--text-error);
+}
+
+.view-tabs-for-bases-icon-preview {
+	display: flex;
+	color: var(--icon-color);
+	--icon-size: var(--icon-s);
+}
+
+.view-tabs-for-bases-icon-preview:empty {
+	display: none;
+}

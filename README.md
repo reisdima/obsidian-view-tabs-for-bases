@@ -11,7 +11,7 @@ See every view of an Obsidian [base](https://help.obsidian.md/bases) at a glance
 - **Tabs in the toolbar**: each view gets a tab beside the result count, with its view type's icon. The current view is highlighted.
 - **One-click switching**: click a tab to open its view.
 - **Drag to reorder**: drop a tab onto another to move it. This reorders the views themselves, so the built-in view menu shows the same order.
-- **Per-view tab settings**: choose whether each view has a tab, and set the tab's color (icon and outline; the selected tab is filled with it) and size (width).
+- **Per-view tab settings**: choose whether each view has a tab, and set the tab's color (icon and outline; the selected tab is filled with it), size (width) and icon.
 - **Context menu**: right-click a tab to change its color or size, or to remove it from the tabs.
 - **Scrolls when crowded**: when the tabs don't fit, they scroll sideways (the mouse wheel works too) and fade at the edges. The built-in toolbar buttons keep their size.
 - **Tabs below the toolbar**: optionally put the tabs on a row of their own under the toolbar, where they can wrap onto more lines.
@@ -35,7 +35,9 @@ To change a tab, right-click it and pick a color, a size, or **Remove from tabs*
 
 ![The context menu of a tab, with Color, Size and Remove from tabs](assets/context-menu.png)
 
-You can also open **Configure view** from the view menu and use the **Tab settings** section at the bottom: **Show in tabs**, **Color** and **Size**.
+You can also open **Configure view** from the view menu and use the **Tab settings** section at the bottom: **Show in tabs**, **Color**, **Size** and **Icon**.
+
+For **Icon**, type the id of a [Lucide icon](https://lucide.dev/icons), such as `rocket` or `book-open`. It replaces the view type's icon on the tab, and shows even when **Show view type icons** is off. An id Obsidian doesn't know is marked in red and not saved. Leave it empty to go back to the view type's icon.
 
 ![The Tab settings section at the bottom of Configure view](assets/configure-view.png)
 
@@ -71,6 +73,7 @@ views:
     viewTabsForBases:
       color: blue
       size: large
+      icon: rocket
   - type: table
     name: Drafts
     viewTabsForBases:
@@ -88,7 +91,7 @@ Apart from English and Japanese, the translations haven't been reviewed by nativ
 ## Limitations
 
 - Tabs appear only for a `.base` file open in its own tab. Bases embedded in notes (`![[file.base]]` or `base` code blocks) aren't supported yet.
-- In pop-out windows the tabs work, but the **Tab settings** section doesn't appear in **Configure view**. Use the tab's context menu there instead.
+- In pop-out windows the tabs work, but the **Tab settings** section doesn't appear in **Configure view**. Use the tab's context menu there instead (it has everything but the icon).
 - Desktop only.
 - Obsidian has no public API for the Bases toolbar or its list of views, so the plugin relies on Obsidian's internals for these. A future Obsidian update may stop the tabs from showing. If that happens, the plugin quietly does nothing: your bases and views are left untouched, and the tab settings stay in the file.
 
