@@ -1,4 +1,4 @@
-import { EventRef, Menu, setIcon } from 'obsidian';
+import { EventRef, getIcon, Menu, setIcon } from 'obsidian';
 import {
 	cycleName,
 	DEFAULT_TAB_SETTINGS,
@@ -147,7 +147,9 @@ export class ViewTabs {
 				cls: `view-tabs-for-bases-tab mod-${settings.size}`,
 				attr: { type: 'button' },
 			});
-			const icon = this.options.showIcons && config ? getViewIcon(this.controller, config) : null;
+			// An icon chosen for this view shows even with the type icons turned off; an unknown id counts as none
+			const customIcon = settings.icon && getIcon(settings.icon) ? settings.icon : null;
+			const icon = customIcon ?? (this.options.showIcons && config ? getViewIcon(this.controller, config) : null);
 			if (icon) setIcon(tabEl.createSpan({ cls: 'view-tabs-for-bases-tab-icon', attr: { 'aria-hidden': 'true' } }), icon);
 			tabEl.createSpan({ cls: 'view-tabs-for-bases-tab-name', text: name });
 			if (settings.color) tabEl.dataset.color = settings.color;

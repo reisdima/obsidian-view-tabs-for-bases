@@ -7,6 +7,7 @@
  *     show: false
  *     color: red
  *     size: large
+ *     icon: rocket
  */
 export const TAB_SETTINGS_KEY = 'viewTabsForBases';
 
@@ -21,9 +22,11 @@ export interface TabSettings {
 	show: boolean;
 	color: TabColor | null;
 	size: TabSize;
+	/** A Lucide icon id shown instead of the view type's icon, or null. */
+	icon: string | null;
 }
 
-export const DEFAULT_TAB_SETTINGS: TabSettings = { show: true, color: null, size: DEFAULT_TAB_SIZE };
+export const DEFAULT_TAB_SETTINGS: TabSettings = { show: true, color: null, size: DEFAULT_TAB_SIZE, icon: null };
 
 function toTabColor(value: unknown): TabColor | null {
 	return (TAB_COLORS as readonly unknown[]).includes(value) ? (value as TabColor) : null;
@@ -31,6 +34,12 @@ function toTabColor(value: unknown): TabColor | null {
 
 function toTabSize(value: unknown): TabSize {
 	return (TAB_SIZES as readonly unknown[]).includes(value) ? (value as TabSize) : DEFAULT_TAB_SIZE;
+}
+
+/** An icon id as typed or saved, in the form Lucide uses ("Book Open" → "book-open"), or null if empty. */
+export function parseIconId(value: unknown): string | null {
+	if (typeof value !== 'string') return null;
+	return value.trim().toLowerCase().replace(/\s+/g, '-') || null;
 }
 
 /** Read saved settings. Unknown or broken values fall back to the defaults. */
@@ -41,6 +50,7 @@ export function parseTabSettings(raw: unknown): TabSettings {
 		show: record.show !== false,
 		color: toTabColor(record.color),
 		size: toTabSize(record.size),
+		icon: parseIconId(record.icon),
 	};
 }
 
@@ -50,6 +60,7 @@ export function serializeTabSettings(settings: TabSettings): Record<string, unkn
 	if (!settings.show) result.show = false;
 	if (settings.color) result.color = settings.color;
 	if (settings.size !== DEFAULT_TAB_SIZE) result.size = settings.size;
+	if (settings.icon) result.icon = settings.icon;
 	return Object.keys(result).length > 0 ? result : null;
 }
 

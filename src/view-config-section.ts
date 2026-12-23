@@ -1,5 +1,5 @@
-import { DropdownComponent, ToggleComponent } from 'obsidian';
-import { parseTabSettings, serializeTabSettings, TAB_COLORS, TAB_SETTINGS_KEY, TAB_SIZES, TabColor, TabSettings, TabSize } from './core/tabs';
+import { DropdownComponent, getIcon, setIcon, TextComponent, ToggleComponent } from 'obsidian';
+import { parseIconId, parseTabSettings, serializeTabSettings, TAB_COLORS, TAB_SETTINGS_KEY, TAB_SIZES, TabColor, TabSettings, TabSize } from './core/tabs';
 import {
 	BasesController,
 	BasesViewConfig,
@@ -14,6 +14,9 @@ import {
 import { text } from './i18n';
 
 const SECTION_CLASS = 'view-tabs-for-bases-config-section';
+
+/** Shown in the empty icon field. An id, so lower case. */
+const EXAMPLE_ICON = 'rocket';
 
 /**
  * Adds a "Tab settings" section at the end of Configure view.
@@ -101,6 +104,31 @@ export class ViewConfigSection {
 		const sizeDropdown = new DropdownComponent(this.createRow(contentEl, t.sizeRow));
 		for (const size of TAB_SIZES) sizeDropdown.addOption(size, t.sizes[size]);
 		sizeDropdown.setValue(settings.size).onChange((value) => save({ size: value as TabSize }));
+
+		this.renderIconRow(this.createRow(contentEl, t.iconRow, 'mod-icon'), settings.icon, (icon) => save({ icon }));
+	}
+
+	/** A text field for a Lucide icon id, with the icon beside it. */
+	private renderIconRow(rowEl: HTMLElement, saved: string | null, onChange: (icon: string | null) => void): void {
+		const previewEl = rowEl.createSpan({ cls: 'view-tabs-for-bases-icon-preview', attr: { 'aria-hidden': 'true' } });
+		const field = new TextComponent(rowEl).setPlaceholder(EXAMPLE_ICON).setValue(saved ?? '');
+		field.inputEl.spellcheck = false;
+		const showState = (icon: string | null): boolean => {
+			const known = icon === null || getIcon(icon) !== null;
+			previewEl.empty();
+			if (icon && known) setIcon(previewEl, icon);
+			field.inputEl.toggleClass('is-invalid', !known);
+			field.inputEl.setAttribute('aria-invalid', String(!known));
+			return known;
+		};
+		showState(saved);
+		field.onChange((value) => {
+			const icon = parseIconId(value);
+			// Half-typed and unknown ids are marked but not saved
+			if (!showState(icon) || icon === saved) return;
+			saved = icon;
+			onChange(icon);
+		});
 	}
 
 	private createRow(parentEl: HTMLElement, label: string, cls = ''): HTMLElement {
